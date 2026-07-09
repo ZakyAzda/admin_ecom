@@ -12,8 +12,17 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 
-// URL internal Railway — hanya bisa diakses dari dalam Railway network
-const BACKEND_INTERNAL_URL = process.env.BACKEND_INTERNAL_URL || 'http://ecom-backend-go.railway.internal';
+// URL backend diambil HANYA dari environment variable — tidak ada fallback hardcoded
+// Lokal  : set BACKEND_INTERNAL_URL=http://localhost:3001 di .env.local
+// Railway: set BACKEND_INTERNAL_URL=http://ecom-backend-go.railway.internal di dashboard
+const BACKEND_INTERNAL_URL = process.env.BACKEND_INTERNAL_URL;
+
+if (!BACKEND_INTERNAL_URL) {
+  throw new Error(
+    '[Proxy] Environment variable BACKEND_INTERNAL_URL belum diset. ' +
+    'Tambahkan di .env.local (lokal) atau Railway Variables (production).'
+  );
+}
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
   return proxyRequest(req, await params, 'GET');
