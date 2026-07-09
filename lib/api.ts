@@ -1,8 +1,10 @@
 import axios from 'axios';
 
 const api = axios.create({
-  // ✅ URL dibaca dari environment variable — ubah di .env.local
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api'
+  // ✅ Semua request diteruskan melalui proxy Next.js → backend internal Railway
+  // Di production (Railway): proxy meneruskan ke ecom-backend-go.railway.internal
+  // Di lokal: proxy meneruskan ke BACKEND_INTERNAL_URL di .env.local
+  baseURL: '/api/proxy',
 });
 
 // Otomatis nyelipin Token JWT Admin kalau ada
