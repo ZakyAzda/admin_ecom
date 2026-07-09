@@ -12,9 +12,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 
-// URL backend diambil HANYA dari environment variable — tidak ada fallback hardcoded
-// Lokal  : set BACKEND_INTERNAL_URL=http://localhost:3001 di .env.local
-// Railway: set BACKEND_INTERNAL_URL=http://ecom-backend-go.railway.internal di dashboard
+
 const BACKEND_INTERNAL_URL = process.env.BACKEND_INTERNAL_URL;
 
 if (!BACKEND_INTERNAL_URL) {
