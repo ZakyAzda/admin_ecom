@@ -49,11 +49,10 @@ export default function Sidebar() {
         .sod-sidebar {
           width: 252px;
           min-height: 100vh;
-          background: #ffffff;
-          border-right: 1px solid #e6f4ec;
+          background: #0a0a0a;
+          border-right: 1px solid #222222;
           display: flex;
           flex-direction: column;
-          box-shadow: 2px 0 16px rgba(34, 197, 94, 0.06);
           flex-shrink: 0;
           font-family: 'Inter', sans-serif;
         }
@@ -61,7 +60,7 @@ export default function Sidebar() {
         /* Logo */
         .sod-logo {
           padding: 24px 20px 20px;
-          border-bottom: 1px solid #e6f4ec;
+          border-bottom: 1px solid #222222;
         }
         .sod-logo-inner {
           display: flex;
@@ -85,12 +84,12 @@ export default function Sidebar() {
         .sod-logo-name {
           font-size: 18px;
           font-weight: 800;
-          color: #15803d;
+          color: #ffffff;
           letter-spacing: -0.5px;
         }
         .sod-logo-tagline {
           font-size: 10px;
-          color: #86efac;
+          color: #888888;
           font-weight: 500;
           letter-spacing: 0.5px;
           text-transform: uppercase;
@@ -108,7 +107,7 @@ export default function Sidebar() {
         .sod-nav-section-label {
           font-size: 10px;
           font-weight: 600;
-          color: #86efac;
+          color: #666666;
           text-transform: uppercase;
           letter-spacing: 1px;
           padding: 8px 8px 4px;
@@ -124,19 +123,18 @@ export default function Sidebar() {
           text-decoration: none;
           font-size: 14px;
           font-weight: 500;
-          color: #6b7280;
+          color: #888888;
           transition: background 0.15s, color 0.15s, transform 0.1s;
           position: relative;
         }
         .sod-nav-link:hover {
-          background: #f0fdf4;
-          color: #16a34a;
+          background: #111111;
+          color: #ffffff;
         }
         .sod-nav-link.active {
-          background: linear-gradient(135deg, #dcfce7, #bbf7d0);
-          color: #15803d;
+          background: #1a1a1a;
+          color: #ffffff;
           font-weight: 600;
-          box-shadow: 0 2px 8px rgba(22,163,74,0.15);
         }
         .sod-nav-link.active::before {
           content: '';
@@ -157,7 +155,7 @@ export default function Sidebar() {
         /* Footer */
         .sod-footer {
           padding: 12px 12px 16px;
-          border-top: 1px solid #e6f4ec;
+          border-top: 1px solid #222222;
         }
         .sod-user-card {
           display: flex;
@@ -165,7 +163,7 @@ export default function Sidebar() {
           gap: 10px;
           padding: 10px 12px;
           border-radius: 10px;
-          background: #f0fdf4;
+          background: #111111;
           margin-bottom: 8px;
         }
         .sod-avatar {
@@ -184,11 +182,11 @@ export default function Sidebar() {
         .sod-user-name {
           font-size: 13px;
           font-weight: 600;
-          color: #15803d;
+          color: #ffffff;
         }
         .sod-user-role {
           font-size: 11px;
-          color: #86efac;
+          color: #888888;
         }
         .sod-logout-btn {
           display: flex;
@@ -201,12 +199,12 @@ export default function Sidebar() {
           background: none;
           font-size: 13.5px;
           font-weight: 500;
-          color: #ef4444;
+          color: #ff5555;
           cursor: pointer;
           transition: background 0.15s;
           font-family: 'Inter', sans-serif;
         }
-        .sod-logout-btn:hover { background: #fef2f2; }
+        .sod-logout-btn:hover { background: #220000; }
       `}</style>
 
       <aside className="sod-sidebar">

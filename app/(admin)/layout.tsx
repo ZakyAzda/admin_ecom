@@ -2,33 +2,94 @@
 
 import Sidebar from "@/components/Sidebar";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const router = useRouter();
   const [adminName, setAdminName] = useState("Admin SOD");
   const [adminInitial, setAdminInitial] = useState("A");
+  const [authChecked, setAuthChecked] = useState(false);
+  const [authorized, setAuthorized] = useState(false);
 
   useEffect(() => {
-    try {
-      const token = localStorage.getItem("admin_token");
-      if (token) {
-        const payloadStr = token.split(".")[1];
-        const payload = JSON.parse(atob(payloadStr));
-        if (payload.name) {
-          setAdminName(payload.name);
-          setAdminInitial(payload.name.charAt(0).toUpperCase());
-        }
-      }
-    } catch (e) {
-      console.error("Error decoding token:", e);
+    // ── Auth Guard ──────────────────────────────────────────────────────────
+    // Cek token & role di client-side sebelum render konten admin apapun.
+    // Jika tidak ada token atau role bukan 'admin', langsung redirect ke login.
+    const token = localStorage.getItem("admin_token");
+
+    if (!token) {
+      router.replace("/login");
+      return;
     }
-  }, []);
+
+    try {
+      const payloadStr = token.split(".")[1];
+      const payload = JSON.parse(atob(payloadStr));
+
+      // Cek expiry (exp field dalam detik Unix)
+      if (payload.exp && Date.now() / 1000 > payload.exp) {
+        localStorage.removeItem("admin_token");
+        router.replace("/login");
+        return;
+      }
+
+      // Cek role
+      if (String(payload.role).toLowerCase() !== "admin") {
+        localStorage.removeItem("admin_token");
+        router.replace("/login");
+        return;
+      }
+
+      // Semua valid — set nama admin dari token
+      if (payload.name) {
+        setAdminName(payload.name);
+        setAdminInitial(payload.name.charAt(0).toUpperCase());
+      }
+
+      setAuthorized(true);
+    } catch (e) {
+      // Token tidak bisa di-decode → hapus dan redirect
+      console.error("Error decoding token:", e);
+      localStorage.removeItem("admin_token");
+      router.replace("/login");
+    } finally {
+      setAuthChecked(true);
+    }
+  }, [router]);
+
+  // Tampilkan loading saat sedang mengecek auth — cegah konten protected muncul sekilas
+  if (!authChecked || !authorized) {
+    return (
+      <div style={{
+        minHeight: '100vh',
+        background: '#000000',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: '16px',
+      }}>
+        <div style={{
+          width: '44px', height: '44px',
+          border: '3px solid rgba(22,163,74,0.2)',
+          borderTopColor: '#16a34a',
+          borderRadius: '50%',
+          animation: 'spin 0.8s linear infinite',
+        }} />
+        <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+        <span style={{ color: '#4ade80', fontSize: '14px', fontWeight: 600 }}>
+          Memverifikasi akses...
+        </span>
+      </div>
+    );
+  }
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', background: '#f8fdf9', fontFamily: "'Inter', sans-serif" }}>
+    <div style={{ display: 'flex', minHeight: '100vh', background: '#000000', color: '#ffffff', fontFamily: "'Inter', sans-serif" }}>
       {/* SIDEBAR DI KIRI */}
       <Sidebar />
 
@@ -37,13 +98,12 @@ export default function AdminLayout({
         {/* Top Header */}
         <header style={{
           height: '64px',
-          background: '#ffffff',
-          borderBottom: '1px solid #e6f4ec',
+          background: '#0a0a0a',
+          borderBottom: '1px solid #222222',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '0 32px',
-          boxShadow: '0 1px 8px rgba(34,197,94,0.06)',
           flexShrink: 0,
           position: 'sticky',
           top: 0,
@@ -56,16 +116,16 @@ export default function AdminLayout({
               background: 'linear-gradient(135deg, #16a34a, #4ade80)',
               boxShadow: '0 0 6px rgba(22,163,74,0.5)',
             }} />
-            <span style={{ fontSize: '14px', fontWeight: 600, color: '#15803d' }}>Panel Admin</span>
-            <span style={{ fontSize: '14px', color: '#d1fae5', margin: '0 4px' }}>·</span>
-            <span style={{ fontSize: '14px', color: '#6b7280' }}>Sayur on Delivery</span>
+            <span style={{ fontSize: '14px', fontWeight: 600, color: '#ffffff' }}>Panel Admin</span>
+            <span style={{ fontSize: '14px', color: '#333333', margin: '0 4px' }}>·</span>
+            <span style={{ fontSize: '14px', color: '#888888' }}>Sayur on Delivery</span>
           </div>
-          <div style={{
+            <div style={{
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            background: '#f0fdf4',
-            border: '1px solid #bbf7d0',
+            background: '#111111',
+            border: '1px solid #333333',
             borderRadius: '20px',
             padding: '5px 12px 5px 6px',
           }}>
@@ -74,9 +134,9 @@ export default function AdminLayout({
               background: 'linear-gradient(135deg, #16a34a, #4ade80)',
               borderRadius: '50%',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: '12px', fontWeight: 700, color: 'white',
+              fontSize: '12px', fontWeight: 700, color: '#000000',
             }}>{adminInitial}</div>
-            <span style={{ fontSize: '13px', fontWeight: 600, color: '#15803d' }}>{adminName}</span>
+            <span style={{ fontSize: '13px', fontWeight: 600, color: '#ffffff' }}>{adminName}</span>
           </div>
         </header>
 
